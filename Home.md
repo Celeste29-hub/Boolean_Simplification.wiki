@@ -3,6 +3,7 @@ Welcome to the Boolean_Simplification wiki!
 This project is designed to simplify Boolean expressions into DNF. 
 
 Atoms:
+-------------------------------------------
 First, we start by defining out atoms. We use the regex library to seek any variable used in the Boolean expression and create a list of those variables. Once the variables have been identified, we assign them an integer value consistent with a truth table. We can think of our atoms as light switches that can be turned on or off. 
 
 Let's say that we have 3 variables in our boolean expression: i.e., a, b, c. Our truth table will be set up like this. 
@@ -78,6 +79,7 @@ c = 170
 These index values are very important for our boolean expression simplifier, because we will be performing bitwise operations to simplify our boolean expressions. 
 
 String parsing:
+-------------------------------------------
 This program is designed to take a string as an input to increase the versatility of this program. We will need to parse the string in order to identify the Boolean Index Value of the expression. 
 
 Once we've identified the index values of the atoms, we replace the atoms in the string with its corresponding value. Then we perform bitwise operations on the string. Once we've identified a final solution, we can then therefore set up a Truth Table! 
@@ -101,6 +103,7 @@ This is an earlier example. So far, we've completed 3 steps.
 Now, we identify the PDNF for the expression as a'b'c + a'bc' + a'bc + ab'c + abc.
 
 Prime implicants:
+-------------------------------------------
 A prime implicant represents a set of minterms, the combinations of switches turn on or off, in it's smallest form. 
 
 An implicant literal represent a single switch turned on or off. For the atom a, the two implicant literals are a' and a. 
@@ -153,6 +156,7 @@ We then group the prime implicants by the number of implicant literals.
 3: [a'b'c, a'bc', a'bc, ab'c, abc]
 
 Solving:
+-------------------------------------------
 Once we have identified all of the prime implicants, filtered and grouped them, we then move through the groupings, one by one, and set up our DNF! 
 
 So, we set up a temporary set that we will fill without our minterms as we identify the prime implicants used in our DNF. 
