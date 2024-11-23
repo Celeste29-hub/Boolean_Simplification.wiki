@@ -9,61 +9,61 @@ First, we start by defining out atoms. We use the regex library to seek any vari
 Let's say that we have 3 variables in our boolean expression: i.e., a, b, c. Our truth table will be set up like this. 
 
 Minterms:   F(a, b, c)
-a' |b' |c': On or Off
-a' |b' |c : On or Off
-a' |b  |c': On or Off
-a' |b  |c : On or Off
-a  |b' |c': On or Off
-a  |b' |c : On or Off
-a  |b  |c': On or Off
-a  |b  |c : On or Off
+* a' |b' |c': On or Off
+* a' |b' |c : On or Off
+* a' |b  |c': On or Off
+* a' |b  |c : On or Off
+* a  |b' |c': On or Off
+* a  |b' |c : On or Off
+* a  |b  |c': On or Off
+* a  |b  |c : On or Off
 
 When we set up a Boolean expression, going back to the light switch example, we are essentially setting up a circuitry design for the light switches. This design controls what combinations of light switches, whether turned on or off, will cause a light bulb to also be turned on or off. So, for context, all of these light switches go to a single light bulb and not individual light bulbs. In this context, a single combination of light switches turn on or off, is considered a minterm. 
 
 For light switch A:
-a' = Off
-a  = On
+1. a' = Off
+2. a  = On
 This pattern applies to all of the light switches. The apostrophe indicates that a light switch is turned off. If it is not there, then the light switch is turned on!
 
 Let's say, we set up a Boolean expression b. Then, we go to the truth table, and we find all of the combinations of light switches where light switch B is turn on. We define those as On and everything else as Off. 
 
 Minterms: F(a, b, c)
-a' |b' |c': Off
-a' |b' |c : Off
-a' |b  |c': On
-a' |b  |c : On
-a  |b' |c': Off
-a  |b' |c : Off
-a  |b  |c': On
-a  |b  |c : On
+* a' |b' |c': Off
+* a' |b' |c : Off
+* a' |b  |c': On
+* a' |b  |c : On
+* a  |b' |c': Off
+* a  |b' |c : Off
+* a  |b  |c': On
+* a  |b  |c : On
 
 This means that the light will turn on with these combinations: a'bc', a'bc, abc', or abc. We would represent this expression by stringing together the minterms like this: a'bc' + a'bc + abc' + abc. In this case the + symbol represents an OR connective. It just mean that we are saying a'bc' or a'bc or... will allow for the light bulb to be turned on. This kind of representation is considered a Primary Disjunctive Normal Form (PDNF).
 
 If we define a Boolean expression as a'b, then we set up a truth table where a is turned off, and b is turned on. 
 
 Minterms: F(a, b, c)
-a' |b' |c': Off
-a' |b' |c : Off
-a' |b  |c': On
-a' |b  |c : On
-a  |b' |c': Off
-a  |b' |c : Off
-a  |b  |c': Off
-a  |b  |c : Off
+* a' |b' |c': Off
+* a' |b' |c : Off
+* a' |b  |c': On
+* a' |b  |c : On
+* a  |b' |c': Off
+* a  |b' |c : Off
+* a  |b  |c': Off
+* a  |b  |c : Off
 
 We can represent this as a'bc' + a'bc. 
 
 If we define a Boolean expression as c + a'b then we set up a truth table where c is turned on or where a is turned off and b is turned on. 
 
 Minterms: F(a, b, c)
-a' |b' |c': Off
-a' |b' |c : On
-a' |b  |c': On
-a' |b  |c : On
-a  |b' |c': Off
-a  |b' |c : On
-a  |b  |c': Off
-a  |b  |c : On
+* a' |b' |c': Off
+* a' |b' |c : On
+* a' |b  |c': On
+* a' |b  |c : On
+* a  |b' |c': Off
+* a  |b' |c : On
+* a  |b  |c': Off
+* a  |b  |c : On
 
 In this example, we can represent the expression as a'b'c + a'bc' + a'bc + ab'c + abc. 
 
@@ -72,9 +72,9 @@ Using a truth table, we have the options to use on or off, true or false, 1 or 0
 Each Boolean expression has an index value. The index value represents all of the combinations of switches turned on or off, and it's corresponding output! Will the light bulb turn on or off? For the expression c + a'b, the binary index value is 10101110. When we go back through the table, we move from the bottom of the table up. 1 represents on, and 0 represents off. We can convert that number from binary to decimal and get a decimal index value for the truth table. In this case 10101110 in binary is equal to 174. Therefore, our decimal index value for c + a'b is equal to 174. 
 
 When utilize the same process to identify the index values for our atoms: a, b, c, we find that:
-a = 240
-b = 204
-c = 170
+1. a = 240
+2. b = 204
+3. c = 170
 
 These index values are very important for our boolean expression simplifier, because we will be performing bitwise operations to simplify our boolean expressions. 
 
@@ -87,14 +87,14 @@ Once we've identified the index values of the atoms, we replace the atoms in the
 For example: c + a'b = 10101110 in binary form or 174 in decimal form!
 
 Minterms: F(a, b, c)
-a' |b' |c': 0
-a' |b' |c : 1
-a' |b  |c': 1
-a' |b  |c : 1
-a  |b' |c': 0
-a  |b' |c : 1
-a  |b  |c': 0
-a  |b  |c : 1
+* a' |b' |c': 0
+* a' |b' |c : 1
+* a' |b  |c': 1
+* a' |b  |c : 1
+* a  |b' |c': 0
+* a  |b' |c : 1
+* a  |b  |c': 0
+* a  |b  |c : 1
 
 This is an earlier example. So far, we've completed 3 steps.
 1) We identify the index values for the atoms.
@@ -113,42 +113,42 @@ In this case, we go through each minterm in our PDNF, find the combinations of t
 a' covers a'b'c, a'bc', and a'bc
 
 Finding all the prime implicants, we get:
-a': [a'b'c, a'bc', a'bc]
-b': [a'b'c, ab'c]
-c': [a'bc']
-a: [ab'c, abc]
-b: [a'bc', abc]
-c: [a'b'c, a'bc, ab'c, abc]
-a'b': [a'b'c]
-a'b: [a'bc', a'bc']
-ab': [ab'c]
-ab: [abc]
-a'c': [a'bc']
-a'c: [a'b'c]
-ac: [abc]
-b'c: [a'b'c, ab'c]
-bc': [a'bc']
-bc: [abc]
-a'b'c: [a'b'c]
-a'bc': [a'bc']
-a'bc: [a'bc]
-ab'c: [ab'c]
-abc: [abc]
+* a': [a'b'c, a'bc', a'bc]
+* b': [a'b'c, ab'c]
+* c': [a'bc']
+* a: [ab'c, abc]
+* b: [a'bc', abc]
+* c: [a'b'c, a'bc, ab'c, abc]
+* a'b': [a'b'c]
+* a'b: [a'bc', a'bc']
+* ab': [ab'c]
+* ab: [abc]
+* a'c': [a'bc']
+* a'c: [a'b'c]
+* ac: [abc]
+* b'c: [a'b'c, ab'c]
+* bc': [a'bc']
+* bc: [abc]
+* a'b'c: [a'b'c]
+* a'bc': [a'bc']
+* a'bc: [a'bc]
+* ab'c: [ab'c]
+* abc: [abc]
 
 Filtering them, we identity that:
-1) If they have 1 implicant literal, then there should cover 4 minterms.
-2) If they have 2 implicant literals, then they should cover 2 minterms. 
-3) If they have 3 implicant literals, then they should only cover 1 minterm. 
+1. If they have 1 implicant literal, then there should cover 4 minterms.
+2. If they have 2 implicant literals, then they should cover 2 minterms. 
+3. If they have 3 implicant literals, then they should only cover 1 minterm. 
 
 We get: 
-c: [a'b'c, a'bc, ab'c, abc]
-a'b: [a'bc', a'bc]
-b'c: [a'b'c, ab'c]
-a'b'c: [a'b'c]
-a'bc': [a'bc']
-a'bc: [a'bc]
-ab'c: [ab'c]
-abc: [abc]
+* c: [a'b'c, a'bc, ab'c, abc]
+* a'b: [a'bc', a'bc]
+* b'c: [a'b'c, ab'c]
+* a'b'c: [a'b'c]
+* a'bc': [a'bc']
+* a'bc: [a'bc]
+* ab'c: [ab'c]
+* abc: [abc]
 
 We then group the prime implicants by the number of implicant literals. 
 1: [c]
@@ -181,4 +181,4 @@ Since a'b only has one overlapping element and because not all of a'b is in temp
 DNF = c + a'b
 Temp = {a'b'c, a'bc', a'bc, ab'c, abc}
 
-Now, because all of the elements in temp is in DNF, we can terminate the program early and out DNF as our solution! 
+Now, because all of the elements in temp is in DNF, we can terminate the program early and output DNF as our solution! 
