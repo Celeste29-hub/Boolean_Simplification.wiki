@@ -8,7 +8,6 @@ First, we start by defining out atoms. We use the regex library to seek any vari
 Let's say that we have 3 variables in our boolean expression: i.e., a, b, c. Our truth table will be set up like this. 
 
 Minterms:   F(a, b, c)
--------------------------
 a' |b' |c': On or Off
 a' |b' |c : On or Off
 a' |b  |c': On or Off
@@ -28,7 +27,6 @@ This pattern applies to all of the light switches. The apostrophe indicates that
 Let's say, we set up a Boolean expression b. Then, we go to the truth table, and we find all of the combinations of light switches where light switch B is turn on. We define those as On and everything else as Off. 
 
 Minterms: F(a, b, c)
---------------------
 a' |b' |c': Off
 a' |b' |c : Off
 a' |b  |c': On
@@ -43,7 +41,6 @@ This means that the light will turn on with these combinations: a'bc', a'bc, abc
 If we define a Boolean expression as a'b, then we set up a truth table where a is turned off, and b is turned on. 
 
 Minterms: F(a, b, c)
---------------------
 a' |b' |c': Off
 a' |b' |c : Off
 a' |b  |c': On
@@ -58,7 +55,6 @@ We can represent this as a'bc' + a'bc.
 If we define a Boolean expression as c + a'b then we set up a truth table where c is turned on or where a is turned off and b is turned on. 
 
 Minterms: F(a, b, c)
---------------------
 a' |b' |c': Off
 a' |b' |c : On
 a' |b  |c': On
@@ -89,7 +85,6 @@ Once we've identified the index values of the atoms, we replace the atoms in the
 For example: c + a'b = 10101110 in binary form or 174 in decimal form!
 
 Minterms: F(a, b, c)
---------------------
 a' |b' |c': 0
 a' |b' |c : 1
 a' |b  |c': 1
